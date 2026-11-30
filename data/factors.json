@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "note": "Tüm katsayılar kg CO2e birimindedir. factor_min/factor_max belirsizlik aralığıdır. max_plausible aylık üst mantık sınırıdır.",
+  "categories": [
+    {
+      "id": "electricity",
+      "label": "Elektrik",
+      "unit": "kWh",
+      "factor": 0.443,
+      "factor_min": 0.35,
+      "factor_max": 0.55,
+      "max_plausible": 5000,
+      "source": "IEA, Emissions Factors 2023 - Türkiye şebeke ortalaması",
+      "source_year": 2023,
+      "source_url": "https://www.iea.org/data-and-statistics/data-product/emissions-factors-2023",
+      "assumption": "Aylık hane tüketimi. Şebeke yıllık ortalaması kullanıldı; saatlik/marjinal katsayı değil."
+    },
+    {
+      "id": "natural_gas",
+      "label": "Doğal gaz",
+      "unit": "m³",
+      "factor": 2.02,
+      "factor_min": 1.9,
+      "factor_max": 2.2,
+      "max_plausible": 500,
+      "source": "UK DESNZ/DEFRA, Greenhouse gas reporting: conversion factors",
+      "source_year": 2024,
+      "source_url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "assumption": "Standart koşullarda 1 m³ doğal gazın yanması. Isınma amaçlı kullanım varsayıldı."
+    },
+    {
+      "id": "car",
+      "label": "Otomobil",
+      "unit": "km",
+      "factor": 0.17,
+      "factor_min": 0.12,
+      "factor_max": 0.25,
+      "max_plausible": 10000,
+      "source": "UK DESNZ/DEFRA, conversion factors - average petrol car",
+      "source_year": 2024,
+      "source_url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "assumption": "Tek kişilik ortalama benzinli araç. Araç doluluğu 1 kabul edildi; paylaşımlı yolculukta kişi başı değer düşer."
+    },
+    {
+      "id": "bus",
+      "label": "Toplu taşıma",
+      "unit": "km",
+      "factor": 0.09,
+      "factor_min": 0.05,
+      "factor_max": 0.13,
+      "max_plausible": 5000,
+      "source": "UK DESNZ/DEFRA, conversion factors - local bus",
+      "source_year": 2024,
+      "source_url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "assumption": "Yolcu-km başına ortalama doluluk varsayımıyla."
+    },
+    {
+      "id": "flight",
+      "label": "Uçak",
+      "unit": "km",
+      "factor": 0.15,
+      "factor_min": 0.1,
+      "factor_max": 0.25,
+      "max_plausible": 2000,
+      "source": "UK DESNZ/DEFRA, conversion factors - short-haul economy",
+      "source_year": 2024,
+      "source_url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "assumption": "Kısa mesafe ekonomi sınıfı, yolcu-km. Radyatif zorlama etkisi (RFI) dahil değil; dahil edilirse üst sınır gerçekçi hale gelir."
+    },
+    {
+      "id": "meat_meal",
+      "label": "Et ağırlıklı öğün",
+      "unit": "öğün",
+      "factor": 3.0,
+      "factor_min": 1.5,
+      "factor_max": 6.0,
+      "max_plausible": 200,
+      "source": "Poore & Nemecek (2018), Science - beef meal ortalaması",
+      "source_year": 2018,
+      "source_url": "https://doi.org/10.1126/science.aaq0216",
+      "assumption": "Bir porsiyon kırmızı et ağırlıklı öğün. Belirsizlik en yüksek kalem; menşe ve üretim yöntemine göre 6 katına kadar çıkabilir."
+    }
+  ]
+}
