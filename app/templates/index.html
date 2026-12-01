@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Karbon Ayak İzi Dashboard'u</h1>
+    <nav>
+      <a href="/">Yeni kayıt</a>
+      <a href="/gecmis">Geçmiş</a>
+      <a href="/api/docs">API</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p class="lede">
+      Bu ay tükettiklerini gir; tahmini karbon ayak izini, belirsizlik aralığını
+      ve her kalemin nereden geldiğini gör.
+    </p>
+
+    <form id="entry-form" class="card">
+      <div class="grid">
+        {% for c in categories %}
+        <label class="field">
+          <span>{{ c.label }} <em>({{ c.unit }} / ay)</em></span>
+          <input
+            type="number"
+            name="{{ c.id }}"
+            min="0"
+            max="{{ c.max_plausible }}"
+            step="any"
+            placeholder="0"
+          >
+        </label>
+        {% endfor %}
+      </div>
+      <div class="actions">
+        <button type="submit">Hesapla ve kaydet</button>
+        <button type="reset" class="ghost">Temizle</button>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="result" class="card" hidden>
+      <h2>Sonuç</h2>
+      <p class="total"><strong id="r-total">0</strong> kg CO₂e / ay</p>
+      <p class="range" id="r-range"></p>
+      <ul id="r-breakdown" class="breakdown"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

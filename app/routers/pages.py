@@ -1,0 +1,38 @@
+"""HTML sayfalarını döndüren router (arayüz katmanı)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+
+from app.config import APP_TITLE, TEMPLATES_DIR
+from app.services.calculations import get_factors
+
+router = APIRouter()
+templates = Jinja2Templates(directory=TEMPLATES_DIR)
+
+
+@router.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    """Ana sayfa: tüketim formu."""
+    return templates.TemplateResponse(
+        request,
+        "index.html",
+        {
+            "title": APP_TITLE,
+            "categories": list(get_factors().values()),
+        },
+    )
+
+
+@router.get("/gecmis", response_class=HTMLResponse)
+async def history(request: Request):
+    """Geçmiş kayıtların listesi."""
+    from app import db
+
+    return templates.TemplateResponse(
+        request,
+        "history.html",
+        {"title": "Geçmiş", "entries": db.list_entries()},
+    )

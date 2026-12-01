@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Geçmiş Kayıtlar</h1>
+    <nav>
+      <a href="/">Yeni kayıt</a>
+      <a href="/gecmis">Geçmiş</a>
+      <a href="/api/docs">API</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {% if entries %}
+    <table class="records">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tarih</th>
+          <th>Aylık toplam</th>
+          <th>Aralık</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in entries %}
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>{{ e.created_at[:16].replace('T', ' ') }}</td>
+          <td>{{ "%.1f"|format(e.total) }} kg</td>
+          <td>{{ "%.1f"|format(e.total_low) }} – {{ "%.1f"|format(e.total_high) }} kg</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Henüz kayıt yok. <a href="/">İlk kaydını oluştur</a>.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

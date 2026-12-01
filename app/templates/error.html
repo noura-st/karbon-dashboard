@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hata · {{ status }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Bir sorun oluştu</h1>
+    <nav><a href="/">Ana sayfa</a></nav>
+  </header>
+
+  <main class="wrap">
+    <div class="card error-card">
+      <p class="code">{{ status }}</p>
+      <p class="msg">{{ message }}</p>
+      <p><a href="/">Geri dön ve tekrar dene</a></p>
+    </div>
+  </main>
+</body>
+</html>
