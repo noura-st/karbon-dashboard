@@ -8,7 +8,7 @@ from fastapi.templating import Jinja2Templates
 
 from app import db
 from app.config import APP_TITLE, TEMPLATES_DIR
-from app.services import charts
+from app.services import charts, footprint
 from app.services.calculations import get_factors
 
 router = APIRouter()
@@ -17,11 +17,15 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    """Ana sayfa: tüketim formu."""
+    """Ana sayfa: tüketim formu ve sayfanın kendi karbon ölçümü."""
     return templates.TemplateResponse(
         request,
         "index.html",
-        {"title": APP_TITLE, "categories": list(get_factors().values())},
+        {
+            "title": APP_TITLE,
+            "categories": list(get_factors().values()),
+            "footprint": footprint.report(),
+        },
     )
 
 

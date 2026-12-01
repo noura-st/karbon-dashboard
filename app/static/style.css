@@ -176,3 +176,17 @@ button:disabled { opacity: 0.6; cursor: progress; }
 
 #sc-chart { margin-top: 0.4rem; }
 #sc-donut { max-width: 200px; margin: 0.8rem auto 0; }
+
+/* --- Faz 4: sayfanın kendi karbonu --- */
+
+.footprint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  justify-content: space-between;
+  margin-top: 1.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}

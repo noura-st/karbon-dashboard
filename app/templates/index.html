@@ -46,7 +46,6 @@
     </form>
 
     <section id="result" class="card" hidden>
-            <div id="r-target"></div>
       <h2>Sonuç</h2>
 
       <div class="result-head">
@@ -55,9 +54,9 @@
           <p class="range" id="r-range"></p>
         </div>
         <div id="r-donut" class="donut"></div>
-              <div id="r-target"></div>
       </div>
-            <div id="r-target"></div>
+
+      <div id="r-target"></div>
 
       <div class="chart-block">
         <h3 class="sub">Nerede duruyorsun?</h3>
@@ -72,7 +71,8 @@
       <h3 class="sub">Açıklama</h3>
       <ul id="r-breakdown" class="breakdown"></ul>
     </section>
-        <section id="insights" class="card" hidden>
+
+    <section id="insights" class="card" hidden>
       <h2>Ne yapabilirsin?</h2>
       <p class="hint">Her öneri bir kuraldan üretiliyor, yapay zekâ tahmini değil. Tasarruf değeri katsayılarla hesaplanır.</p>
       <ul id="insights-list" class="insight-list"></ul>
@@ -116,8 +116,13 @@
       </div>
       <p id="sc-error" class="error" role="alert" hidden></p>
     </section>
+
+    <footer class="footprint">
+      <span>Bu sayfanın kendi izi: {{ footprint.total_kb }} KB · ≈ {{ "%.2f"|format(footprint.grams_co2e * 1000) }} mg CO₂e / ziyaret</span>
+      <span>Statik dosyalar, harici grafik kütüphanesi yok. Bütçe {{ footprint.budget_kb }} KB.</span>
+    </footer>
   </main>
 
-    <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>
