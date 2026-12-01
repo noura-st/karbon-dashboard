@@ -6,7 +6,9 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
+from app import db
 from app.config import APP_TITLE, TEMPLATES_DIR
+from app.services import charts
 from app.services.calculations import get_factors
 
 router = APIRouter()
@@ -19,20 +21,17 @@ async def home(request: Request):
     return templates.TemplateResponse(
         request,
         "index.html",
-        {
-            "title": APP_TITLE,
-            "categories": list(get_factors().values()),
-        },
+        {"title": APP_TITLE, "categories": list(get_factors().values())},
     )
 
 
 @router.get("/gecmis", response_class=HTMLResponse)
 async def history(request: Request):
-    """Geçmiş kayıtların listesi."""
-    from app import db
-
+    """Geçmiş kayıtlar ve zaman içindeki trend."""
+    entries = db.list_entries()
+    trend = charts.trend(entries) if len(entries) >= 2 else ""
     return templates.TemplateResponse(
         request,
         "history.html",
-        {"title": "Geçmiş", "entries": db.list_entries()},
+        {"title": "Geçmiş", "entries": entries, "trend": trend},
     )

@@ -111,3 +111,19 @@ button:disabled { opacity: 0.6; cursor: progress; }
 
 .error-card .code { font-size: 2rem; font-weight: 700; margin: 0; color: var(--danger); }
 .error-card .msg { font-size: 1rem; }
+/* --- Faz 2: grafikler --- */
+
+.card h2 { font-size: 1.05rem; margin: 0 0 0.9rem; }
+.sub { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 1.2rem 0 0.6rem; }
+.hint { color: var(--muted); font-size: 0.82rem; margin: -0.5rem 0 0.8rem; }
+
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.donut { flex: 0 0 210px; max-width: 210px; }
+.chart-block { margin-top: 0.5rem; }

@@ -1,5 +1,4 @@
-// Formu API'ye gönderir, sonucu sayfada gösterir.
-// Sunucu tarafı doğrulamanın yanında burada sadece "boş form" kontrolü var.
+// Formu API'ye gönderir, sonucu ve sunucuda üretilmiş SVG grafikleri gösterir.
 
 const form = document.getElementById("entry-form");
 const errorBox = document.getElementById("form-error");
@@ -21,6 +20,11 @@ function renderResult(data) {
   document.getElementById("r-range").textContent =
     `Belirsizlik aralığı: ${r.total_low.toFixed(1)} – ${r.total_high.toFixed(1)} kg CO₂e / ay · Yıllık ≈ ${r.annual.toFixed(0)} kg`;
 
+  // Grafikler sunucuda üretilmiş SVG metni olarak geliyor.
+  document.getElementById("r-donut").innerHTML = data.charts.donut;
+  document.getElementById("r-bars").innerHTML = data.charts.bars;
+  document.getElementById("r-comparison").innerHTML = data.charts.comparison;
+
   const list = document.getElementById("r-breakdown");
   list.innerHTML = "";
   for (const row of r.breakdown) {
@@ -33,6 +37,7 @@ function renderResult(data) {
     list.append(li);
   }
   resultBox.hidden = false;
+  resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 form.addEventListener("submit", async (event) => {

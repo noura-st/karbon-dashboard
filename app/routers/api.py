@@ -5,12 +5,12 @@
 
 from __future__ import annotations
 
-import json
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app import db
+from app.services import charts
+from app.services.benchmarks import load_benchmarks
 from app.services.calculations import get_factors
 from app.services.entries import create_entry
 
@@ -20,8 +20,8 @@ router = APIRouter()
 class EntryInput(BaseModel):
     """API'den gelen tüketim verisi.
 
-    Alanlar kategorilerle aynı: electricity, natural_gas, car, bus, flight, meat_meal.
-    Negatif değer ikinci savunma hattında da reddedilir (calculations.py birincisi).
+    Negatif değer hem burada hem calculations.py içinde reddedilir:
+    iki katmanlı doğrulama, servis katmanı tek başına kullanılsa da korur.
     """
 
     electricity: float = Field(0, ge=0, le=5000, description="kWh / ay")
@@ -34,14 +34,25 @@ class EntryInput(BaseModel):
 
 @router.post("/entries")
 async def create(payload: EntryInput):
-    """Yeni tüketim kaydı oluşturur; karbon tahminini döndürür."""
+    """Yeni tüketim kaydı oluşturur; karbon tahminini ve grafikleri döndürür."""
     data = {k: v for k, v in payload.model_dump().items() if v > 0}
     if not data:
         raise HTTPException(status_code=422, detail="En az bir tüketim değeri girilmelidir.")
+
     try:
-        return create_entry(data)
+        out = create_entry(data)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    result = out["result"]
+    benchmarks = load_benchmarks()
+    out["benchmark"] = benchmarks[0] if benchmarks else None
+    out["charts"] = {
+        "donut": charts.donut(result["breakdown"]),
+        "bars": charts.bars(result["breakdown"]),
+        "comparison": charts.comparison(result["total"], benchmarks),
+    }
+    return out
 
 
 @router.get("/entries")
@@ -63,6 +74,12 @@ async def get_entry(entry_id: int):
 async def factors():
     """Kullanılan katsayılar ve kaynakları — açıklanabilirlik için."""
     return {"categories": list(get_factors().values())}
+
+
+@router.get("/benchmarks")
+async def benchmarks():
+    """Referans değerler ve kaynakları."""
+    return {"items": load_benchmarks()}
 
 
 @router.get("/health")

@@ -18,26 +18,39 @@
 
   <main class="wrap">
     {% if entries %}
-    <table class="records">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Tarih</th>
-          <th>Aylık toplam</th>
-          <th>Aralık</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for e in entries %}
-        <tr>
-          <td>{{ e.id }}</td>
-          <td>{{ e.created_at[:16].replace('T', ' ') }}</td>
-          <td>{{ "%.1f"|format(e.total) }} kg</td>
-          <td>{{ "%.1f"|format(e.total_low) }} – {{ "%.1f"|format(e.total_high) }} kg</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+
+    {% if trend %}
+    <section class="card">
+      <h2>Zaman içinde</h2>
+      <p class="hint">Son kayıtlar; en sağdaki en yeni.</p>
+      {{ trend | safe }}
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>Kayıtlar</h2>
+      <table class="records">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tarih</th>
+            <th>Aylık toplam</th>
+            <th>Aralık</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in entries %}
+          <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.created_at[:16].replace('T', ' ') }}</td>
+            <td>{{ "%.1f"|format(e.total) }} kg</td>
+            <td>{{ "%.1f"|format(e.total_low) }} – {{ "%.1f"|format(e.total_high) }} kg</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
     {% else %}
     <p class="empty">Henüz kayıt yok. <a href="/">İlk kaydını oluştur</a>.</p>
     {% endif %}

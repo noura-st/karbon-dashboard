@@ -47,8 +47,26 @@
 
     <section id="result" class="card" hidden>
       <h2>Sonuç</h2>
-      <p class="total"><strong id="r-total">0</strong> kg CO₂e / ay</p>
-      <p class="range" id="r-range"></p>
+
+      <div class="result-head">
+        <div>
+          <p class="total"><strong id="r-total">0</strong> kg CO₂e / ay</p>
+          <p class="range" id="r-range"></p>
+        </div>
+        <div id="r-donut" class="donut"></div>
+      </div>
+
+      <div class="chart-block">
+        <h3 class="sub">Nerede duruyorsun?</h3>
+        <div id="r-comparison"></div>
+      </div>
+
+      <div class="chart-block">
+        <h3 class="sub">Kalem kalem</h3>
+        <div id="r-bars"></div>
+      </div>
+
+      <h3 class="sub">Açıklama</h3>
       <ul id="r-breakdown" class="breakdown"></ul>
     </section>
   </main>

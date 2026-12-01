@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-01",
+  "note": "Referans değerler kişi başı yıllık CO2 salımından aylığa çevrilmiştir (t/yıl × 1000 / 12). ÖNEMLİ SINIRLILIK: bu değerler fosil yakıt kaynaklı CO2'dir; uygulama ise tüketim temelli CO2e tahmini üretir. Karşılaştırma büyüklük mertebesi içindir, birebir aynı hesap değildir.",
+  "items": [
+    {
+      "id": "tr",
+      "label": "Türkiye ortalaması (yaklaşık)",
+      "value_monthly": 441.7,
+      "value_annual_t": 5.3,
+      "unit": "kg CO2e/ay",
+      "source": "Global Carbon Budget 2023 (Our World in Data), kişi başı CO2",
+      "source_year": 2023,
+      "source_url": "https://ourworldindata.org/co2-emissions"
+    },
+    {
+      "id": "world",
+      "label": "Dünya ortalaması (yaklaşık)",
+      "value_monthly": 391.7,
+      "value_annual_t": 4.7,
+      "unit": "kg CO2e/ay",
+      "source": "Global Carbon Budget 2023 (Our World in Data), kişi başı CO2",
+      "source_year": 2023,
+      "source_url": "https://ourworldindata.org/co2-emissions"
+    },
+    {
+      "id": "target15",
+      "label": "1.5 °C hedefi",
+      "value_monthly": 166.7,
+      "value_annual_t": 2.0,
+      "unit": "kg CO2e/ay",
+      "source": "IPCC AR6 WG3 (2022) - 1.5 °C uyumlu kişi başı hedef ≈ 2 t CO2/yıl",
+      "source_year": 2022,
+      "source_url": "https://www.ipcc.ch/report/ar6/wg3/"
+    }
+  ]
+}
