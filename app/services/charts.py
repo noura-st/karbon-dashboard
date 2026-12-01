@@ -180,3 +180,12 @@ def trend(entries: list[dict], width: int = 620, height: int = 190) -> str:
         + dots
         + "</svg>"
     )
+
+
+def compare_before_after(before: float, after: float, width: int = 520) -> str:
+    """Senaryo öncesi/sonrası toplamı iki çubukla gösterir."""
+    items = [
+        ("Şimdi", float(before), GHOST),
+        ("Senaryo", float(after), ACCENT),
+    ]
+    return _horizontal(items, width, "kg/ay")

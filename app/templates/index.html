@@ -46,6 +46,7 @@
     </form>
 
     <section id="result" class="card" hidden>
+            <div id="r-target"></div>
       <h2>Sonuç</h2>
 
       <div class="result-head">
@@ -54,7 +55,9 @@
           <p class="range" id="r-range"></p>
         </div>
         <div id="r-donut" class="donut"></div>
+              <div id="r-target"></div>
       </div>
+            <div id="r-target"></div>
 
       <div class="chart-block">
         <h3 class="sub">Nerede duruyorsun?</h3>
@@ -69,8 +72,52 @@
       <h3 class="sub">Açıklama</h3>
       <ul id="r-breakdown" class="breakdown"></ul>
     </section>
+        <section id="insights" class="card" hidden>
+      <h2>Ne yapabilirsin?</h2>
+      <p class="hint">Her öneri bir kuraldan üretiliyor, yapay zekâ tahmini değil. Tasarruf değeri katsayılarla hesaplanır.</p>
+      <ul id="insights-list" class="insight-list"></ul>
+    </section>
+
+    <section id="scenario" class="card" hidden>
+      <h2>Şöyle yapsam ne olurdu?</h2>
+      <p class="hint">
+        Değişiklikler kaydedilmez; yalnızca hesaplanır. Sonuç, en son girdiğin
+        değerlere göre canlı olarak yenilenir.
+      </p>
+
+      <div class="scenario-controls">
+        <label class="field">
+          <span>Arabadan toplu taşımaya <em id="lbl-car">200 km/ay</em></span>
+          <input type="range" id="sc-car" min="0" max="0" step="10" value="0">
+        </label>
+        <label class="field">
+          <span>Et öğünü azalt <em id="lbl-meat">4 öğün/ay</em></span>
+          <input type="range" id="sc-meat" min="0" max="10" step="1" value="0">
+        </label>
+        <label class="field">
+          <span>Elektrikte tasarruf <em id="lbl-elec">%10</em></span>
+          <input type="range" id="sc-elec" min="0" max="50" step="5" value="0">
+        </label>
+        <label class="field">
+          <span>Uçuş azalt <em id="lbl-flight">0 km/ay</em></span>
+          <input type="range" id="sc-flight" min="0" max="0" step="50" value="0">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="sc-run">Senaryoyu hesapla</button>
+        <button type="button" id="sc-reset" class="ghost">Sıfırla</button>
+      </div>
+
+      <div id="sc-result" hidden>
+        <p class="scenario-delta" id="sc-delta"></p>
+        <div id="sc-chart"></div>
+        <div id="sc-donut" class="donut"></div>
+      </div>
+      <p id="sc-error" class="error" role="alert" hidden></p>
+    </section>
   </main>
 
-  <script src="/static/app.js"></script>
+    <script src="/static/app.js?v=3"></script>
 </body>
 </html>

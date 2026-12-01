@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from app import db
 from app.services import charts
+from app.services import charts, insights
 from app.services.benchmarks import load_benchmarks
 from app.services.calculations import get_factors
 from app.services.entries import create_entry
@@ -30,6 +31,12 @@ class EntryInput(BaseModel):
     bus: float = Field(0, ge=0, le=5000, description="km / ay")
     flight: float = Field(0, ge=0, le=2000, description="km / ay")
     meat_meal: float = Field(0, ge=0, le=200, description="öğün / ay")
+    class ScenarioInput(BaseModel):
+    """Senaryo isteği: temel tüketim + değişiklikler. Kayıt oluşturmaz."""
+
+    inputs: dict[str, float] = Field(default_factory=dict)
+    changes: dict[str, float] = Field(default_factory=dict)
+    
 
 
 @router.post("/entries")
@@ -44,16 +51,49 @@ async def create(payload: EntryInput):
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    result = out["result"]
+        result = out["result"]
     benchmarks = load_benchmarks()
+    target = insights.find_benchmark(benchmarks, "target15")
+
+    out["inputs"] = data
     out["benchmark"] = benchmarks[0] if benchmarks else None
+    out["target"] = insights.target_gap(result["total"], float(target["value_monthly"])) if target else None
+    out["insights"] = insights.build_insights(result, benchmarks)
     out["charts"] = {
         "donut": charts.donut(result["breakdown"]),
         "bars": charts.bars(result["breakdown"]),
         "comparison": charts.comparison(result["total"], benchmarks),
     }
     return out
+@router.post("/scenario")
+async def scenario(payload: ScenarioInput):
+    """'Şöyle yapsam ne olurdu?' — hesaplar ama kaydetmez."""
+    data = {k: float(v) for k, v in payload.inputs.items() if float(v) > 0}
+    if not data:
+        raise HTTPException(status_code=422, detail="Senaryo için en az bir tüketim değeri gerekli.")
 
+    try:
+        out = insights.simulate(data, payload.changes)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    benchmarks = load_benchmarks()
+    target = insights.find_benchmark(benchmarks, "target15")
+    out["charts"] = {
+        "donut": charts.donut(out["after"]["breakdown"]),
+        "bars": charts.bars(out["after"]["breakdown"]),
+        "comparison": charts.comparison(out["after"]["total"], benchmarks),
+        "before_after": charts.compare_before_after(
+            out["before"]["total"], out["after"]["total"]
+        ),
+    }
+    out["target"] = (
+        insights.target_gap(out["after"]["total"], float(target["value_monthly"]))
+        if target
+        else None
+    )
+    out["insights"] = insights.build_insights(out["after"], benchmarks)
+    return out
 
 @router.get("/entries")
 async def list_entries(limit: int = 20):
