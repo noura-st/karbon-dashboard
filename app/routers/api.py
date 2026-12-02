@@ -1,6 +1,7 @@
 """JSON API uçları.
 
-/api/docs adresinde FastAPI'nin otomatik dokümantasyonu görünür.
+/docs adresinde FastAPI'nin otomatik dokümantasyonu görünür.
+(OpenAPI şeması /openapi.json adresindedir.)
 """
 
 from __future__ import annotations

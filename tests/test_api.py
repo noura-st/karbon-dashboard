@@ -47,6 +47,25 @@ def test_gecmis_bos_veritabaninda_calisir(client):
     assert "Henüz kayıt yok" in r.text
 
 
+def test_api_dokumantasyonu_acilir(client):
+    """Swagger UI /docs adresinde; şema /openapi.json'da."""
+    r = client.get("/docs")
+    assert r.status_code == 200
+    assert "swagger" in r.text.lower()
+
+    schema = client.get("/openapi.json").json()
+    assert "/api/entries" in schema["paths"]
+    assert "/api/scenario" in schema["paths"]
+
+
+def test_menudeki_api_baglantisi_calisan_adrese_gider(client):
+    """Menüdeki API bağlantısı kırık bir adrese (eski /api/docs) gitmemeli."""
+    for page in ("/", "/gecmis"):
+        html = client.get(page).text
+        assert 'href="/docs"' in html
+        assert "/api/docs" not in html
+
+
 def test_kayit_olusturulur_ve_toplam_dogru(client):
     r = client.post("/api/entries", json=SAMPLE)
     assert r.status_code == 200
