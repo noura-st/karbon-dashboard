@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 karbon.db
 .env
+
+# Rapor: kirpilmamis yedek ekran goruntuleri (repoda gereksiz, ~2 MB)
+docs/screenshots_orig/
