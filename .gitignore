@@ -7,3 +7,6 @@ karbon.db
 
 # Rapor: kirpilmamis yedek ekran goruntuleri (repoda gereksiz, ~2 MB)
 docs/screenshots_orig/
+
+# Teslim dosyalari (rapor PDF, sunum PPTX/PDF, figurler) GitHub'a girmez
+docs/

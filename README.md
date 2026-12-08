@@ -6,6 +6,9 @@ birlikte gösterir; tahmin "kara kutu" değildir.
 
 ![tests](https://github.com/noura-st/karbon-dashboard/actions/workflows/tests.yml/badge.svg)
 
+> Bu depo yalnızca **uygulama kaynak kodunu** içerir. Proje raporu ve sunum
+> dosyaları ders teslimi kapsamında ayrıca iletilmiştir.
+
 ## Ne yapar
 
 | Özellik | Açıklama |
@@ -44,7 +47,7 @@ python -m pytest -q
 python -m app.services.footprint
 ```
 
-**59 test** — hesap doğruluğu, belirsizlik aralığı, SVG dilim sayısı, senaryo
+**61 test** — hesap doğruluğu, belirsizlik aralığı, SVG dilim sayısı, senaryo
 matematiği, kural üretimi, gerçek HTTP akışı (404/422 hata yolları), CSV çıktısı
 ve statik dosya karbon bütçesi. Entegrasyon testleri geçici veritabanı kullanır,
 gerçek veriye dokunmaz.
@@ -94,7 +97,7 @@ değişmez; kaynaksız kayıt test tarafından reddedilir.
   yerine toplam ~15 KB statik varlık).
 - CDN, web font, analytics, harici istek yok.
 - Ölçüm: SWD modeli (`1 GB ≈ 0.81 kWh`) × şebeke katsayısı (`0.443 kg CO₂e/kWh`)
-  → **bir ziyaret ≈ 5.6 mg CO₂e**.
+  → **bir ziyaret ≈ 5.59 mg CO₂e**.
 - `tests/test_footprint.py` bütçeyi (150 KB) korur; ağır bir bağımlılık
   eklenirse CI kırmızı olur.
 
