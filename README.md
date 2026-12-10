@@ -1,29 +1,31 @@
-# Karbon Ayak İzi Farkındalık Dashboard'u
+# Carbon Footprint Dashboard
 
-Kaynak tüketiminden **açıklanabilir** karbon tahmini üreten bir web uygulaması.
-Her sonuç, hangi katsayının hangi kaynaktan geldiğini ve belirsizlik aralığını
-birlikte gösterir; tahmin "kara kutu" değildir.
+A web application that estimates a household's carbon footprint from what it actually
+consumes — and refuses to hand back a single number.
+
+The usual carbon calculator gives you "4.2 tonnes" and walks away. That precision is
+fake: the same 300 kWh of electricity is somewhere between 100 and 165 kg of CO₂e
+depending on which grid factor you use and which year it came from. This project shows
+the formula, the source of every factor and the range it implies, so the number can be
+argued with instead of trusted.
 
 ![tests](https://github.com/noura-st/karbon-dashboard/actions/workflows/tests.yml/badge.svg)
 
-> Bu depo yalnızca **uygulama kaynak kodunu** içerir. Proje raporu ve sunum
-> dosyaları ders teslimi kapsamında ayrıca iletilmiştir.
+## What it does
 
-## Ne yapar
-
-| Özellik | Açıklama |
+| | |
 |---|---|
-| Tüketim kaydı | 6 kategori (elektrik, doğalgaz, otomobil, toplu taşıma, uçuş, et öğünü) |
-| Açıklanabilir tahmin | Her kalem için `miktar × katsayı = kg CO₂e` formülü ekranda |
-| Belirsizlik aralığı | Katsayıların min/max değerlerinden türetilmiş alt–üst sınır |
-| Referans karşılaştırma | Türkiye ortalaması, dünya ortalaması, 1.5 °C hedefi |
-| Senaryo ("ne olsaydı") | Değişiklikleri kaydetmeden dener, farkı kg ve % olarak gösterir |
-| Kural tabanlı öneriler | Her öneri bir formülden üretilir, yapay zekâ tahmini değil |
-| Geçmiş + trend | SQLite'ta saklanan kayıtlar, zaman içindeki değişim grafiği |
-| CSV dışa aktarma | Excel uyumlu (`;` ayraçlı) indirme |
-| Sayfanın kendi izi | Statik dosyaların karbon karşılığı, sayfa altında canlı |
+| Consumption entry | Six categories: electricity, natural gas, car, public transport, flights, meat meals |
+| Explainable estimate | `quantity × factor = kg CO₂e` is displayed for every line, not just the total |
+| Uncertainty range | Lower and upper bound derived from each factor's own min/max values |
+| Reference comparison | Turkey average, world average, 1.5 °C target |
+| What-if scenario | Try changes without saving them, see the difference in kg and % |
+| Rule-based suggestions | Every suggestion is generated from a formula, not from a model |
+| History and trend | Records stored in SQLite, change over time plotted |
+| CSV export | Excel-compatible download (`;` separator) |
+| The page's own footprint | Static assets' carbon cost, shown live in the footer |
 
-## Hızlı başlangıç
+## Quick start
 
 ```bash
 git clone https://github.com/noura-st/karbon-dashboard.git
@@ -35,85 +37,86 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```
 
-Tarayıcıda `http://127.0.0.1:8000`.
+Then open `http://127.0.0.1:8000`.
 
-> `uvicorn ...` yerine `python -m uvicorn ...` kullanın: Windows'ta Smart App
-> Control imzasız `uvicorn.exe`'yi engelleyebiliyor.
+> Use `python -m uvicorn` rather than plain `uvicorn`: on Windows, Smart App Control
+> blocks the unsigned `uvicorn.exe`.
 
-## Testler
+## Tests
 
 ```bash
 python -m pytest -q
 python -m app.services.footprint
 ```
 
-**61 test** — hesap doğruluğu, belirsizlik aralığı, SVG dilim sayısı, senaryo
-matematiği, kural üretimi, gerçek HTTP akışı (404/422 hata yolları), CSV çıktısı
-ve statik dosya karbon bütçesi. Entegrasyon testleri geçici veritabanı kullanır,
-gerçek veriye dokunmaz.
+61 tests covering calculation accuracy, uncertainty bounds, SVG slice counts, scenario
+arithmetic, suggestion rules, real HTTP flows (404/422 paths), CSV output and the
+static-asset carbon budget. Integration tests use a temporary database and never touch
+real data.
 
-## Mimari
+## Architecture
 
 ```
 app/
-  main.py              FastAPI kurulumu, /static, hata işleyici
-  config.py            Yollar ve başlık
-  db.py                SQLite: entries tablosu, CRUD
-  routers/pages.py     HTML sayfaları
-  routers/api.py       JSON uçları
+  main.py              FastAPI setup, /static, error handler
+  config.py            Paths and title
+  db.py                SQLite: entries table, CRUD
+  routers/pages.py     HTML pages
+  routers/api.py       JSON endpoints
   services/
-    calculations.py    Saf hesap motoru (HTTP bilmez)
-    insights.py        Senaryo + hedef farkı + öneri kuralları
-    charts.py          SVG üretimi (sunucu tarafı)
-    footprint.py       Sayfanın kendi karbon ölçümü
-    entries.py         Kayıt akışı: doğrula → hesapla → yaz
+    calculations.py    Pure calculation engine (knows nothing about HTTP)
+    insights.py        Scenario + target gap + suggestion rules
+    charts.py          SVG generation (server-side)
+    footprint.py       The page's own carbon measurement
+    entries.py         Entry flow: validate → calculate → write
   templates/           Jinja2: index, history, error
-  static/              style.css, app.js (kütüphane yok)
+  static/              style.css, app.js (no libraries)
 data/
-  factors.json         Emisyon katsayıları + kaynak + belirsizlik
-  benchmarks.json      Referans değerler + kaynak
+  factors.json         Emission factors + source + uncertainty
+  benchmarks.json      Reference values + source
 tests/                 pytest
 ```
 
-Bağımlılık yönü tek yönlüdür: `router → service → db`. Servis katmanı
-veritabanını, veritabanı katmanı HTML'i bilmez; bu yüzden hesap motoru ve
-grafik üretici sunucu açmadan test edilebiliyor.
+Dependencies point one way: `router → service → db`. The service layer knows nothing
+about the database, the database layer knows nothing about HTML — which is why the
+calculation engine and the chart generator can be tested without starting a server.
 
-## Açıklanabilirlik
+## Explainability
 
-Karbon hesapları tek bir doğru sayı vermez: aynı 300 kWh elektrik, kaynağa göre
-100–165 kg arasında bir yere düşer. Bu yüzden üç şey birlikte gösterilir:
+1. **The formula, with numbers** — `300 kWh × 0.443 = 132.9 kg`
+2. **Source and year** — every factor carries its citation in `data/factors.json`
+3. **The range** — lower and upper bound from the factor's own min/max
 
-1. **Formül** — sayılarla: `300 kWh × 0.443 = 132.9 kg`
-2. **Kaynak ve yıl** — her katsayının künyesi `data/factors.json` içinde
-3. **Aralık** — katsayıların min/max değerlerinden türetilen alt–üst sınır
+Factors live in data, not in code. When the IEA publishes a new value, no code changes;
+a factor without a source is rejected by a test.
 
-Katsayılar kodun içinde değil, veride. IEA yeni değer yayımladığında kod
-değişmez; kaynaksız kayıt test tarafından reddedilir.
+## Sustainable by construction
 
-## Sürdürülebilir yazılım
+- No chart library: charts are plain SVG generated on the server (~15 KB of static
+  assets instead of ~200 KB for Chart.js)
+- No CDN, no web font, no analytics, no third-party requests
+- Measured with the Sustainable Web Design model (`1 GB ≈ 0.81 kWh`) times the grid
+  factor (`0.443 kg CO₂e/kWh`) → **one visit ≈ 5.59 mg CO₂e**
+- `tests/test_footprint.py` enforces a 150 KB asset budget; adding a heavy dependency
+  turns CI red
 
-- Harici grafik kütüphanesi yok; grafikler sunucuda saf SVG (Chart.js ~200 KB
-  yerine toplam ~15 KB statik varlık).
-- CDN, web font, analytics, harici istek yok.
-- Ölçüm: SWD modeli (`1 GB ≈ 0.81 kWh`) × şebeke katsayısı (`0.443 kg CO₂e/kWh`)
-  → **bir ziyaret ≈ 5.59 mg CO₂e**.
-- `tests/test_footprint.py` bütçeyi (150 KB) korur; ağır bir bağımlılık
-  eklenirse CI kırmızı olur.
+## Limitations
 
-## Sınırlılıklar
+- Factors are annual averages, not hourly or marginal grid intensity
+- Reference values are fossil CO₂; the app produces consumption-based CO₂e, so the
+  comparison is order-of-magnitude only
+- Radiative forcing index (RFI) is not included for flights
+- No authentication — designed for single-user, local use
 
-- Katsayılar yıllık ortalamalardır; saatlik/marjinal şebeke katsayısı değil.
-- Referans değerler fosil yakıt kaynaklı CO₂'dir; uygulama tüketim temelli CO₂e
-  üretir. Karşılaştırma büyüklük mertebesi içindir.
-- Uçuşlarda radyatif zorlama etkisi (RFI) hesaba katılmaz.
-- Kimlik doğrulama yoktur; tek kullanıcılı yerel kullanım için tasarlanmıştır.
+## Sources
 
-## Kaynaklar
+- IEA, *Emissions Factors 2023* — grid electricity
+- UK DESNZ/DEFRA, *Conversion factors 2024* — fuels and transport
+- Poore & Nemecek (2018), *Science* — food (DOI: 10.1126/science.aaq0216)
+- IPCC AR6 WG3 (2022) — 1.5 °C target
+- Global Carbon Budget 2023 / Our World in Data — per-capita emissions
+- Sustainable Web Design Model v4 — page energy estimate
 
-- IEA, Emissions Factors 2023 — elektrik şebekesi
-- UK DESNZ/DEFRA, conversion factors 2024 — yakıt/ulaşım
-- Poore & Nemecek (2018), *Science* — gıda (DOI: 10.1126/science.aaq0216)
-- IPCC AR6 WG3 (2022) — 1.5 °C hedefi
-- Global Carbon Budget 2023 / Our World in Data — kişi başı salım
-- Sustainable Web Design Model v4 — sayfa enerji tahmini
+## License
+
+MIT
