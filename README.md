@@ -92,11 +92,11 @@ a factor without a source is rejected by a test.
 
 ## Sustainable by construction
 
-- No chart library: charts are plain SVG generated on the server (~15 KB of static
+- No chart library: charts are plain SVG generated on the server (~17 KB of static
   assets instead of ~200 KB for Chart.js)
 - No CDN, no web font, no analytics, no third-party requests
 - Measured with the Sustainable Web Design model (`1 GB ≈ 0.81 kWh`) times the grid
-  factor (`0.443 kg CO₂e/kWh`) → **one visit ≈ 5.59 mg CO₂e**
+  factor (`0.443 kg CO₂e/kWh`) → **one visit ≈ 6.33 mg CO₂e**
 - `tests/test_footprint.py` enforces a 150 KB asset budget; adding a heavy dependency
   turns CI red
 
