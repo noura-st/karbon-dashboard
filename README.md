@@ -42,6 +42,26 @@ Then open `http://127.0.0.1:8000`.
 > Use `python -m uvicorn` rather than plain `uvicorn`: on Windows, Smart App Control
 > blocks the unsigned `uvicorn.exe`.
 
+## Mobile (PWA)
+
+The same codebase runs in two shapes:
+
+- **Web** — any desktop browser.
+- **Mobile** — responsive layout plus a web app manifest and service worker, so it
+  can be added to a phone home screen and opened offline (the shell is cached;
+  API calls stay live and are never cached).
+
+```powershell
+python tools/make_icons.py   # regenerate app/static/icons/ once
+```
+
+The service worker is served from `/sw.js` (not `/static/sw.js`) with a
+`Service-Worker-Allowed: /` header so it can control the whole site.
+
+Note: browsers only enable the install prompt over `localhost` or HTTPS. For a
+demo on the same Wi-Fi, `--host 0.0.0.0` is enough to open the page on a phone;
+for phones on mobile data, put an HTTPS tunnel or a host in front of it.
+
 ## Tests
 
 ```bash
@@ -92,7 +112,7 @@ a factor without a source is rejected by a test.
 
 ## Sustainable by construction
 
-- No chart library: charts are plain SVG generated on the server (~17 KB of static
+- No chart library: charts are plain SVG generated on the server (~17.5 KB of static
   assets instead of ~200 KB for Chart.js)
 - No CDN, no web font, no analytics, no third-party requests
 - Measured with the Sustainable Web Design model (`1 GB ≈ 0.81 kWh`) times the grid

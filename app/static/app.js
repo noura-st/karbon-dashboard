@@ -288,3 +288,11 @@ form.addEventListener("submit", async (event) => {
     button.textContent = "Hesapla ve kaydet";
   }
 });
+
+// --- PWA: service worker kaydı ---
+// Çevrimdışı açılış ve "ana ekrana ekle" için. Desteklenmiyorsa sessizce geçer.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}

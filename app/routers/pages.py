@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app import db
-from app.config import APP_TITLE, TEMPLATES_DIR
+from app.config import APP_TITLE, STATIC_DIR, TEMPLATES_DIR
 from app.services import charts, footprint
 from app.services.calculations import get_factors
 
@@ -38,4 +38,18 @@ async def history(request: Request):
         request,
         "history.html",
         {"title": "Geçmiş", "entries": entries, "trend": trend},
+    )
+
+
+@router.get("/sw.js", include_in_schema=False)
+def service_worker() -> FileResponse:
+    """Service worker'ı kök adresten sunar.
+
+    `/static/` altından sunulsaydı tarayıcı yalnızca o dizini yönetmesine izin
+    verirdi; `Service-Worker-Allowed: /` başlığı ile tüm siteyi kapsar.
+    """
+    return FileResponse(
+        STATIC_DIR / "sw.js",
+        media_type="application/javascript",
+        headers={"Service-Worker-Allowed": "/"},
     )
