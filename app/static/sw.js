@@ -1,11 +1,11 @@
 // Çevrimdışı açılış için statik varlıkları önbelleğe alır.
 // API yanıtları bilinçli olarak önbelleğe alınmaz: her zaman taze veri gelsin.
 
-const CACHE = "karbon-v1";
+const CACHE = "karbon-v3";
 const ASSETS = [
   "/",
-  "/static/style.css",
-  "/static/app.js",
+  "/static/style.css?v=3",
+  "/static/app.js?v=5",
   "/static/manifest.webmanifest",
   "/static/icons/icon-192.png",
 ];

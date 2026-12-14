@@ -4,23 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hata · {{ status }}</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=3">
   <link rel="manifest" href="/static/manifest.webmanifest">
-  <meta name="theme-color" content="#2f7d5b">
+  <meta name="theme-color" content="#7b4b2a">
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
 </head>
 <body>
-  <header class="topbar">
-    <h1>Bir sorun oluştu</h1>
-    <nav><a href="/">Ana sayfa</a></nav>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="mark">K</div>
+      <h1>Karbon Ayak İzi</h1>
+      <nav>
+        <a href="/">Yeni kayıt</a>
+        <a href="/gecmis">Geçmiş</a>
+        <a href="/docs">API</a>
+      </nav>
+      <p class="foot">Tahmin + kaynak + aralık<br>Açıklanabilir karbon hesabı</p>
+    </aside>
 
-  <main class="wrap">
-    <div class="card error-card">
-      <p class="code">{{ status }}</p>
-      <p class="msg">{{ message }}</p>
-      <p><a href="/">Geri dön ve tekrar dene</a></p>
-    </div>
-  </main>
+    <main class="content">
+      <div class="card error-card">
+        <p class="code">{{ status }}</p>
+        <p class="msg">{{ message }}</p>
+        <p><a href="/">Geri dön ve tekrar dene</a></p>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

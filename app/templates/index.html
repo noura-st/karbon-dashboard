@@ -4,128 +4,132 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=3">
   <link rel="manifest" href="/static/manifest.webmanifest">
-  <meta name="theme-color" content="#2f7d5b">
+  <meta name="theme-color" content="#7b4b2a">
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
 </head>
 <body>
-  <header class="topbar">
-    <h1>Karbon Ayak İzi Dashboard'u</h1>
-    <nav>
-      <a href="/">Yeni kayıt</a>
-      <a href="/gecmis">Geçmiş</a>
-      <a href="/docs">API</a>
-    </nav>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="mark">K</div>
+      <h1>Karbon Ayak İzi</h1>
+      <nav>
+        <a href="/">Yeni kayıt</a>
+        <a href="/gecmis">Geçmiş</a>
+        <a href="/docs">API</a>
+      </nav>
+      <p class="foot">Tahmin + kaynak + aralık<br>Açıklanabilir karbon hesabı</p>
+    </aside>
 
-  <main class="wrap">
-    <p class="lede">
-      Bu ay tükettiklerini gir; tahmini karbon ayak izini, belirsizlik aralığını
-      ve her kalemin nereden geldiğini gör.
-    </p>
-
-    <form id="entry-form" class="card">
-      <div class="grid">
-        {% for c in categories %}
-        <label class="field">
-          <span>{{ c.label }} <em>({{ c.unit }} / ay)</em></span>
-          <input
-            type="number"
-            name="{{ c.id }}"
-            min="0"
-            max="{{ c.max_plausible }}"
-            step="any"
-            placeholder="0"
-          >
-        </label>
-        {% endfor %}
-      </div>
-      <div class="actions">
-        <button type="submit">Hesapla ve kaydet</button>
-        <button type="reset" class="ghost">Temizle</button>
-      </div>
-      <p id="form-error" class="error" role="alert" hidden></p>
-    </form>
-
-    <section id="result" class="card" hidden>
-      <h2>Sonuç</h2>
-
-      <div class="result-head">
-        <div>
-          <p class="total"><strong id="r-total">0</strong> kg CO₂e / ay</p>
-          <p class="range" id="r-range"></p>
-        </div>
-        <div id="r-donut" class="donut"></div>
-      </div>
-
-      <div id="r-target"></div>
-
-      <div class="chart-block">
-        <h3 class="sub">Nerede duruyorsun?</h3>
-        <div id="r-comparison"></div>
-      </div>
-
-      <div class="chart-block">
-        <h3 class="sub">Kalem kalem</h3>
-        <div id="r-bars"></div>
-      </div>
-
-      <h3 class="sub">Açıklama</h3>
-      <ul id="r-breakdown" class="breakdown"></ul>
-    </section>
-
-    <section id="insights" class="card" hidden>
-      <h2>Ne yapabilirsin?</h2>
-      <p class="hint">Her öneri bir kuraldan üretiliyor, yapay zekâ tahmini değil. Tasarruf değeri katsayılarla hesaplanır.</p>
-      <ul id="insights-list" class="insight-list"></ul>
-    </section>
-
-    <section id="scenario" class="card" hidden>
-      <h2>Şöyle yapsam ne olurdu?</h2>
-      <p class="hint">
-        Değişiklikler kaydedilmez; yalnızca hesaplanır. Sonuç, en son girdiğin
-        değerlere göre canlı olarak yenilenir.
+    <main class="content">
+      <p class="lede">
+        Bu ay tükettiklerini gir; tahmini karbon ayak izini, belirsizlik aralığını
+        ve her kalemin nereden geldiğini gör.
       </p>
 
-      <div class="scenario-controls">
-        <label class="field">
-          <span>Arabadan toplu taşımaya <em id="lbl-car">200 km/ay</em></span>
-          <input type="range" id="sc-car" min="0" max="0" step="10" value="0">
-        </label>
-        <label class="field">
-          <span>Et öğünü azalt <em id="lbl-meat">4 öğün/ay</em></span>
-          <input type="range" id="sc-meat" min="0" max="10" step="1" value="0">
-        </label>
-        <label class="field">
-          <span>Elektrikte tasarruf <em id="lbl-elec">%10</em></span>
-          <input type="range" id="sc-elec" min="0" max="50" step="5" value="0">
-        </label>
-        <label class="field">
-          <span>Uçuş azalt <em id="lbl-flight">0 km/ay</em></span>
-          <input type="range" id="sc-flight" min="0" max="0" step="50" value="0">
-        </label>
-      </div>
+      <form id="entry-form" class="card">
+        <div class="grid">
+          {% for c in categories %}
+          <label class="field">
+            <span>{{ c.label }} <em>({{ c.unit }} / ay)</em></span>
+            <input
+              type="number"
+              name="{{ c.id }}"
+              min="0"
+              max="{{ c.max_plausible }}"
+              step="any"
+              placeholder="0"
+            >
+          </label>
+          {% endfor %}
+        </div>
+        <div class="actions">
+          <button type="submit">Hesapla ve kaydet</button>
+          <button type="reset" class="ghost">Temizle</button>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
 
-      <div class="actions">
-        <button type="button" id="sc-run">Senaryoyu hesapla</button>
-        <button type="button" id="sc-reset" class="ghost">Sıfırla</button>
-      </div>
+      <section id="result" class="card" hidden>
+        <h2>Sonuç</h2>
 
-      <div id="sc-result" hidden>
-        <p class="scenario-delta" id="sc-delta"></p>
-        <div id="sc-chart"></div>
-        <div id="sc-donut" class="donut"></div>
-      </div>
-      <p id="sc-error" class="error" role="alert" hidden></p>
-    </section>
+        <div class="result-head">
+          <div>
+            <p class="total"><strong id="r-total">0</strong> kg CO₂e / ay</p>
+            <p class="range" id="r-range"></p>
+          </div>
+          <div id="r-donut" class="donut"></div>
+        </div>
 
-    <footer class="footprint">
-      <span>Bu sayfanın kendi izi: {{ footprint.total_kb }} KB · ≈ {{ "%.2f"|format(footprint.grams_co2e * 1000) }} mg CO₂e / ziyaret</span>
-      <span>Statik dosyalar, harici grafik kütüphanesi yok. Bütçe {{ footprint.budget_kb }} KB.</span>
-    </footer>
-  </main>
+        <div id="r-target"></div>
 
-  <script src="/static/app.js?v=4"></script>
+        <div class="chart-block">
+          <h3 class="sub">Nerede duruyorsun?</h3>
+          <div id="r-comparison"></div>
+        </div>
+
+        <div class="chart-block">
+          <h3 class="sub">Kalem kalem</h3>
+          <div id="r-bars"></div>
+        </div>
+
+        <h3 class="sub">Açıklama</h3>
+        <ul id="r-breakdown" class="breakdown"></ul>
+      </section>
+
+      <section id="insights" class="card" hidden>
+        <h2>Ne yapabilirsin?</h2>
+        <p class="hint">Her öneri bir kuraldan üretiliyor, yapay zekâ tahmini değil. Tasarruf değeri katsayılarla hesaplanır.</p>
+        <ul id="insights-list" class="insight-list"></ul>
+      </section>
+
+      <section id="scenario" class="card" hidden>
+        <h2>Şöyle yapsam ne olurdu?</h2>
+        <p class="hint">
+          Değişiklikler kaydedilmez; yalnızca hesaplanır. Sonuç, en son girdiğin
+          değerlere göre canlı olarak yenilenir.
+        </p>
+
+        <div class="scenario-controls">
+          <label class="field">
+            <span>Arabadan toplu taşımaya <em id="lbl-car">200 km/ay</em></span>
+            <input type="range" id="sc-car" min="0" max="0" step="10" value="0">
+          </label>
+          <label class="field">
+            <span>Et öğünü azalt <em id="lbl-meat">4 öğün/ay</em></span>
+            <input type="range" id="sc-meat" min="0" max="10" step="1" value="0">
+          </label>
+          <label class="field">
+            <span>Elektrikte tasarruf <em id="lbl-elec">%10</em></span>
+            <input type="range" id="sc-elec" min="0" max="50" step="5" value="0">
+          </label>
+          <label class="field">
+            <span>Uçuş azalt <em id="lbl-flight">0 km/ay</em></span>
+            <input type="range" id="sc-flight" min="0" max="0" step="50" value="0">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="sc-run">Senaryoyu hesapla</button>
+          <button type="button" id="sc-reset" class="ghost">Sıfırla</button>
+        </div>
+
+        <div id="sc-result" hidden>
+          <p class="scenario-delta" id="sc-delta"></p>
+          <div id="sc-chart"></div>
+          <div id="sc-donut" class="donut"></div>
+        </div>
+        <p id="sc-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <footer class="footprint">
+        <span>Bu sayfanın kendi izi: {{ footprint.total_kb }} KB · ≈ {{ "%.2f"|format(footprint.grams_co2e * 1000) }} mg CO₂e / ziyaret</span>
+        <span>Statik dosyalar, harici grafik kütüphanesi yok. Bütçe {{ footprint.budget_kb }} KB.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>

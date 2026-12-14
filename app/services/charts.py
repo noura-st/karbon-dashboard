@@ -11,12 +11,12 @@ from __future__ import annotations
 import html
 import math
 
-PALETTE = ("#2f7d5b", "#5f9ea0", "#c9a227", "#8c6bb1", "#d97706", "#64748b")
-ACCENT = "#2f7d5b"
-GHOST = "#9aa8a1"
-INK = "#14201a"
-MUTED = "#5d6b63"
-TRACK = "#e8ece9"
+PALETTE = ("#7b4b2a", "#d98c8c", "#c9932f", "#5f3a1e", "#b8686a", "#8a6f5c")
+ACCENT = "#7b4b2a"
+GHOST = "#c4b0a0"
+INK = "#3a2418"
+MUTED = "#8a6f5c"
+TRACK = "#eee2d6"
 
 
 def _fmt(value: float) -> str:
@@ -174,7 +174,7 @@ def trend(entries: list[dict], width: int = 620, height: int = 190) -> str:
         f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" '
         f'role="img" aria-label="Zaman içindeki aylık toplam">'
         + grid
-        + f'<polygon points="{area}" fill="rgba(47,125,91,0.12)" />'
+        + f'<polygon points="{area}" fill="rgba(123,75,42,0.14)" />'
         + f'<polyline points="{line}" fill="none" stroke="{ACCENT}" stroke-width="2" '
         f'stroke-linejoin="round" />'
         + dots

@@ -4,59 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=3">
   <link rel="manifest" href="/static/manifest.webmanifest">
-  <meta name="theme-color" content="#2f7d5b">
+  <meta name="theme-color" content="#7b4b2a">
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
 </head>
 <body>
-  <header class="topbar">
-    <h1>Geçmiş Kayıtlar</h1>
-    <nav>
-      <a href="/">Yeni kayıt</a>
-      <a href="/gecmis">Geçmiş</a>
-      <a href="/docs">API</a>
-    </nav>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="mark">K</div>
+      <h1>Karbon Ayak İzi</h1>
+      <nav>
+        <a href="/">Yeni kayıt</a>
+        <a href="/gecmis">Geçmiş</a>
+        <a href="/docs">API</a>
+      </nav>
+      <p class="foot">Tahmin + kaynak + aralık<br>Açıklanabilir karbon hesabı</p>
+    </aside>
 
-  <main class="wrap">
-    {% if entries %}
+    <main class="content">
+      {% if entries %}
 
-    {% if trend %}
-    <section class="card">
-      <h2>Zaman içinde</h2>
-      <p class="hint">Son kayıtlar; en sağdaki en yeni.</p>
-      {{ trend | safe }}
-    </section>
-    {% endif %}
+      {% if trend %}
+      <section class="card">
+        <h2>Zaman içinde</h2>
+        <p class="hint">Son kayıtlar; en sağdaki en yeni.</p>
+        {{ trend | safe }}
+      </section>
+      {% endif %}
 
-    <section class="card">
-      <h2>Kayıtlar</h2>
-      <table class="records">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Tarih</th>
-            <th>Aylık toplam</th>
-            <th>Aralık</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for e in entries %}
-          <tr>
-            <td>{{ e.id }}</td>
-            <td>{{ e.created_at[:16].replace('T', ' ') }}</td>
-            <td>{{ "%.1f"|format(e.total) }} kg</td>
-            <td>{{ "%.1f"|format(e.total_low) }} – {{ "%.1f"|format(e.total_high) }} kg</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </section>
+      <section class="card">
+        <h2>Kayıtlar</h2>
+        <table class="records">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tarih</th>
+              <th>Aylık toplam</th>
+              <th>Aralık</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in entries %}
+            <tr>
+              <td>{{ e.id }}</td>
+              <td>{{ e.created_at[:16].replace('T', ' ') }}</td>
+              <td>{{ "%.1f"|format(e.total) }} kg</td>
+              <td>{{ "%.1f"|format(e.total_low) }} – {{ "%.1f"|format(e.total_high) }} kg</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
 
-    {% else %}
-    <p class="empty">Henüz kayıt yok. <a href="/">İlk kaydını oluştur</a>.</p>
-    {% endif %}
-  </main>
+      {% else %}
+      <p class="empty">Henüz kayıt yok. <a href="/">İlk kaydını oluştur</a>.</p>
+      {% endif %}
+    </main>
+  </div>
 </body>
 </html>
